@@ -1,0 +1,90 @@
+:root{
+  --bg:#f6f8fb;
+  --card:#ffffff;
+  --muted:#6b7280;
+  --accent:#0ea5e9;
+  --accent-2:#2563eb;
+  --glass: rgba(255,255,255,0.6);
+  --shadow: 0 8px 22px rgba(15,23,42,0.06);
+  --radius: 12px;
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+}
+
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:#0f172a;min-height:100vh}
+
+/* APP LAYOUT */
+.app{display:flex;min-height:100vh}
+
+/* SIDEBAR */
+.sidebar{
+  width:260px;background:linear-gradient(180deg,#fff,#fbfdff);padding:28px;border-right:1px solid rgba(15,23,42,0.04);
+  display:flex;flex-direction:column;gap:18px;
+}
+.brand{display:flex;gap:14px;align-items:center;margin-bottom:6px}
+.logo{width:46px;height:46px;border-radius:10px;background:linear-gradient(135deg,var(--accent),var(--accent-2));display:flex;align-items:center;justify-content:center;color:white;font-weight:700;font-size:16px;box-shadow:var(--shadow)}
+.brand h1{margin:0;font-size:18px}
+.muted{color:var(--muted)}
+.small{font-size:12px}
+
+/* NAV */
+.nav{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.nav-btn{background:transparent;border:0;padding:10px 12px;border-radius:10px;text-align:left;font-weight:600;color:#0f172a;cursor:pointer;display:flex;gap:10px;align-items:center}
+.nav-btn i{width:20px;color:var(--muted)}
+.nav-btn:hover{background:#f1f5f9;transform:translateX(6px);transition:transform .18s}
+.nav-btn.active{background:#eef2ff;color:var(--accent-2);box-shadow:0 6px 18px rgba(99,102,241,0.06)}
+
+/* FILTERS */
+.filters{margin-top:auto}
+.filters select{width:100%;padding:8px;border-radius:8px;border:1px solid rgba(15,23,42,0.06);margin-top:8px}
+.impact ul{padding-left:16px;margin:6px 0 0 0;font-size:13px;line-height:1.25}
+
+/* MAIN */
+.main{flex:1;padding:28px 34px;display:flex;flex-direction:column}
+.header{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:18px}
+.header h2{margin:0}
+.header-actions{display:flex;gap:12px;align-items:center}
+.search-wrap{display:flex;align-items:center;background:var(--card);padding:6px 8px;border-radius:999px;border:1px solid rgba(15,23,42,0.04)}
+.search-wrap input{border:0;outline:none;padding:8px 12px;width:260px;background:transparent}
+.search-wrap button{border:0;background:transparent;padding:6px;color:var(--muted);cursor:pointer}
+.primary{background:var(--accent-2);color:white;padding:10px 14px;border-radius:8px;border:0;cursor:pointer;display:flex;gap:8px;align-items:center}
+.secondary{background:transparent;border:1px solid rgba(15,23,42,0.06);padding:8px 12px;border-radius:8px;cursor:pointer}
+
+/* CONTENT */
+.content{display:flex;flex-direction:column;gap:18px}
+.card{background:var(--card);padding:18px;border-radius:12px;box-shadow:var(--shadow);border:1px solid rgba(15,23,42,0.03)}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.kpi{display:flex;justify-content:space-between;align-items:center;padding:14px;border-radius:10px}
+.kpi-left p{margin:0;color:var(--muted);font-size:13px}
+.kpi-left h3{margin:6px 0 0 0}
+.kpi-icon{background:#f1f9ff;padding:10px;border-radius:10px;color:var(--accent)}
+
+/* CHARTS */
+.charts-row{display:grid;grid-template-columns:2fr 1fr;gap:14px}
+.chart-card{height:320px}
+
+/* PROJECT GRID */
+.project-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:12px}
+.project-card{padding:12px;border-radius:10px;border:1px solid rgba(15,23,42,0.04);cursor:pointer;transition:transform .15s, box-shadow .15s}
+.project-card:hover{transform:translateY(-6px);box-shadow:0 14px 40px rgba(15,23,42,0.06)}
+.project-card h5{margin:0}
+
+/* TABLE */
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse}
+th,td{padding:10px 12px;text-align:left;font-size:14px}
+thead th{color:var(--muted);font-weight:600;border-bottom:1px solid rgba(15,23,42,0.06)}
+tbody tr{border-bottom:1px solid rgba(15,23,42,0.03)}
+tbody tr:hover{background:#fbfdff}
+.status-pill{display:inline-block;padding:6px 8px;border-radius:999px;font-size:12px}
+
+/* FOOTER */
+.footer{margin-top:18px;text-align:center;padding:8px}
+
+/* responsive */
+@media (max-width: 900px){
+  .sidebar{display:none}
+  .charts-row{grid-template-columns:1fr}
+  .kpis{grid-template-columns:repeat(2,1fr)}
+  .search-wrap input{width:150px}
+}

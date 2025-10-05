@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>PM-AJAY GIA Portal</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+
+  <!-- Icons -->
+  <script src="https://kit.fontawesome.com/a2d9b6f4f0.js" crossorigin="anonymous"></script>
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="logo">PA</div>
+        <div>
+          <h1>PM-AJAY</h1>
+          <p class="muted">GIA - Beneficiary ID</p>
+        </div>
+      </div>
+
+      <nav class="nav">
+        <button class="nav-btn active" data-tab="dashboard"><i class="fa-solid fa-monitor"></i> Dashboard</button>
+        <button class="nav-btn" data-tab="projects"><i class="fa-solid fa-file-lines"></i> Projects</button>
+        <button class="nav-btn" data-tab="beneficiaries"><i class="fa-solid fa-users"></i> Beneficiaries</button>
+        <button class="nav-btn" data-tab="analytics"><i class="fa-solid fa-chart-pie"></i> Analytics</button>
+      </nav>
+
+      <div class="filters">
+        <label class="muted small">Filter by state</label>
+        <select id="stateFilter">
+          <option value="All">All</option>
+        </select>
+
+        <div class="impact">
+          <label class="muted small">Impact Goals</label>
+          <ul>
+            <li>Accurate targeting of SC beneficiaries</li>
+            <li>End-to-end digital project tracking</li>
+            <li>Improved livelihood & transparency</li>
+          </ul>
+        </div>
+      </div>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="main">
+      <header class="header">
+        <div>
+          <h2>Digital Mechanism for Beneficiary Identification under Grant- in-Aid (GIA) Component</h2>
+          <p class="muted">Problem Statement ID: SIH25152 • Ministry of Social Justice & Empowerment</p>
+        <!-- </div> -->
+
+        <div class="header-actions">
+          <div class="search-wrap">
+            <input id="searchInput" placeholder="Search name or project..." />
+            <button id="clearSearch" title="Clear"><i class="fa-solid fa-xmark"></i></button>
+          </div>
+          <button id="exportBtn" class="primary"><i class="fa-solid fa-download"></i> Export CSV</button>
+        </div>
+      </header>
+
+      <section class="content">
+        <!-- TABS CONTENT -->
+        <div id="dashboard" class="tab content-tab active">
+          <!-- KPI cards -->
+          <div class="kpis">
+            <div class="kpi">
+              <div class="kpi-left">
+                <p class="muted small">Total Projects</p>
+                <h3 id="kpiProjects">0</h3>
+              </div>
+              <div class="kpi-icon"><i class="fa-solid fa-briefcase"></i></div>
+            </div>
+
+            <div class="kpi">
+              <div class="kpi-left">
+                <p class="muted small">Beneficiaries</p>
+                <h3 id="kpiBeneficiaries">0</h3>
+              </div>
+              <div class="kpi-icon"><i class="fa-solid fa-users"></i></div>
+            </div>
+
+            <div class="kpi">
+              <div class="kpi-left">
+                <p class="muted small">Avg Placement (%)</p>
+                <h3 id="kpiPlacement">0%</h3>
+              </div>
+              <div class="kpi-icon"><i class="fa-solid fa-chart-line"></i></div>
+            </div>
+
+            <div class="kpi">
+              <div class="kpi-left">
+                <p class="muted small">Funds Disbursed (Cr)</p>
+                <h3 id="kpiFunds">0 Cr</h3>
+              </div>
+              <div class="kpi-icon"><i class="fa-solid fa-wallet"></i></div>
+            </div>
+          </div>
+
+          <div class="charts-row">
+            <div class="card chart-card">
+              <h4>Project Progress (Monthly)</h4>
+              <canvas id="lineChart" height="160"></canvas>
+            </div>
+
+            <div class="card chart-card">
+              <h4>Beneficiaries by Component</h4>
+              <canvas id="pieChart" height="160"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <div id="projects" class="tab content-tab">
+          <div class="card">
+            <h4>Projects</h4>
+            <p class="muted">Active & recent projects (mock data). Click a card to view quick details.</p>
+
+            <div class="project-grid" id="projectGrid">
+              <!-- JS will populate -->
+            </div>
+          </div>
+        </div>
+
+        <div id="beneficiaries" class="tab content-tab">
+          <div class="card">
+            <div class="table-head">
+              <h4>Beneficiaries</h4>
+              <div class="muted small" id="resultCount">Showing 0 results</div>
+            </div>
+
+            <div class="table-wrap">
+              <table id="benefTable">
+                <thead>
+                  <tr>
+                    <th>ID</th><th>Name</th><th>State</th><th>Project</th><th>Status</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+
+            <div class="table-actions">
+              <div class="muted small">Tip: Hover rows to preview actions.</div>
+              <div>
+                <button id="exportVisible" class="secondary">Export Visible</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="analytics" class="tab content-tab">
+          <div class="card">
+            <h4>Analytics</h4>
+            <p class="muted">Advanced analytics area — you can export filtered lists and visually explore charts on Dashboard.</p>
+            <ul>
+              <li>Feature suggestion: integrate PM-AJAY MIS API for real-time beneficiary & funds data.</li>
+              <li>Feature suggestion: enumerator mobile app integration for field updates.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <footer class="footer muted">copy right @ reserved Team Innov8or</footer>
+    </main>
+  </div>
+
+  <!-- Script -->
+  <script src="script.js"></script>
+</body>
+</html>
